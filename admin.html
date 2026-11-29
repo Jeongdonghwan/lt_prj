@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>청첩장 관리</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard Variable',system-ui,sans-serif;background:#f6f5f2;color:#2b2825;font-size:14px;line-height:1.6}
+button,input{font:inherit}
+button{cursor:pointer;border:1px solid #d9d5ce;background:#fff;padding:8px 14px;border-radius:6px}
+button.pri{background:#2b2825;color:#fff;border-color:#2b2825}
+a.btn{display:inline-block;border:1px solid #d9d5ce;background:#fff;padding:8px 14px;border-radius:6px;color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{font-size:19px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:26px}
+.stat{background:#fff;border:1px solid #e8e5df;border-radius:10px;padding:16px 18px}
+.stat small{color:#8b857e;font-size:12px}.stat b{display:block;font-size:24px;font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button.on{background:#2b2825;color:#fff;border-color:#2b2825}
+.panel{background:#fff;border:1px solid #e8e5df;border-radius:10px;padding:18px;overflow-x:auto}
+.bar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #efece7;white-space:nowrap}
+th{font-size:12px;color:#8b857e;font-weight:500}
+td.msg{white-space:pre-line;min-width:240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.snap{position:relative;border:1px solid #e8e5df;border-radius:8px;overflow:hidden;background:#f1efeb}
+.snap img,.snap video,.snap .file{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.snap .file{display:grid;place-items:center;color:#8b857e;font-size:12px}
+.snap footer{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;font-size:11px;color:#6f6a63;gap:6px}
+.snap footer a{color:inherit}
+.snap footer button{padding:2px 7px;font-size:11px}
+.empty{color:#a39d95;text-align:center;padding:40px 0}
+#login{max-width:320px;margin:18vh auto;background:#fff;border:1px solid #e8e5df;border-radius:12px;padding:28px}
+#login input{width:100%;padding:11px 12px;border:1px solid #d9d5ce;border-radius:6px;margin:14px 0 10px}
+#login button{width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<form id="login" hidden>
+  <h1>청첩장 관리</h1>
+  <input type="password" id="pw" placeholder="관리자 비밀번호" autocomplete="current-password" required>
+  <button class="pri">들어가기</button>
+</form>
+
+<div class="wrap" id="app" hidden>
+  <header><h1>정동환 ♥ 방주민 청첩장 관리</h1><button id="logout">로그아웃</button></header>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs">
+    <button data-t="rsvp" class="on">참석 여부</button><button data-t="snaps">하객 사진</button><button data-t="guestbook">방명록</button>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const api = (u, body) => fetch(u, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+let D, tab = "rsvp";
+
+async function load() {
+  const r = await api("/api/admin/all");
+  if (r.status === 401) { $("#login").hidden = false; $("#app").hidden = true; return; }
+  D = await r.json(); $("#login").hidden = true; $("#app").hidden = false; draw();
+}
+function draw() {
+  const go = D.rsvp.filter((r) => r.go === "참석"), ppl = (a) => a.reduce((s, r) => s + 1 + (parseInt(r.n) || 0), 0);
+  $("#stats").innerHTML = [
+    ["참석 응답", `${go.length}건 · ${ppl(go)}명`], ["신랑측 참석", ppl(go.filter((r) => r.side === "신랑측")) + "명"], ["신부측 참석", ppl(go.filter((r) => r.side === "신부측")) + "명"],
+    ["하객 사진", D.snaps.length + "장"], ["방명록", D.guestbook.length + "건"],
+  ].map(([k, v]) => `<div class="stat"><small>${k}</small><b>${v}</b></div>`).join("");
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
+  const p = $("#panel");
+  if (tab === "rsvp") p.innerHTML = `<div class="bar"><a class="btn" href="/api/admin/rsvp.csv">엑셀(CSV) 받기</a></div>` + (D.rsvp.length ?
+    `<table><tr><th>구분</th><th>참석</th><th>성함</th><th>동행인</th><th>시각</th></tr>${D.rsvp.map((r) => `<tr><td>${esc(r.side)}</td><td>${esc(r.go)}</td><td>${esc(r.name)}</td><td>${esc(r.n)}</td><td>${esc(r.at)}</td></tr>`).join("")}</table>` : `<div class="empty">아직 응답이 없습니다</div>`);
+  if (tab === "guestbook") p.innerHTML = D.guestbook.length ?
+    `<table><tr><th>이름</th><th>메시지</th><th>시각</th><th></th></tr>${D.guestbook.map((g) => `<tr><td>${esc(g.name)}</td><td class="msg">${esc(g.msg)}</td><td>${esc(g.at)}</td><td><button data-gb="${g.id}">삭제</button></td></tr>`).join("")}</table>` : `<div class="empty">아직 방명록이 없습니다</div>`;
+  if (tab === "snaps") p.innerHTML = `<div class="bar"><a class="btn" href="/api/admin/snaps.zip">전체 내려받기(zip)</a></div>` + (D.snaps.length ?
+    `<div class="grid">${D.snaps.map((s) => { const u = "/api/admin/snap/" + encodeURIComponent(s.file), ext = s.file.split(".").pop();
+      const media = ["jpg", "png", "webp"].includes(ext) ? `<img loading="lazy" src="${u}" alt="">` : ["mp4", "mov"].includes(ext) ? `<video src="${u}" preload="metadata" controls></video>` : `<div class="file">${ext.toUpperCase()} (내려받아 보기)</div>`;
+      return `<div class="snap">${media}<footer><span>${esc(s.name || "이름 없음")} · ${esc(s.at.slice(5, 16))}</span><span><a href="${u}" download>받기</a> <button data-snap="${s.id}">삭제</button></span></footer></div>`; }).join("")}</div>` : `<div class="empty">아직 올라온 사진이 없습니다</div>`);
+}
+$("#tabs").onclick = (e) => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
+$("#panel").onclick = async (e) => {
+  const { gb, snap } = e.target.dataset;
+  if (gb && confirm("이 방명록을 삭제할까요?")) { await api(`/api/guestbook/${gb}/delete`, {}); load(); }
+  if (snap && confirm("이 사진을 삭제할까요? 되돌릴 수 없습니다.")) { await api(`/api/admin/snap/${snap}/delete`, {}); load(); }
+};
+$("#login").onsubmit = async (e) => { e.preventDefault(); const r = await api("/api/admin/login", { pw: $("#pw").value }); r.ok ? load() : alert("비밀번호가 맞지 않습니다"); };
+$("#logout").onclick = async () => { await api("/api/admin/logout", {}); load(); };
+load();
+</script>
+</body>
+</html>
