@@ -554,13 +554,46 @@ html[data-v="b"] .env-date{top:calc(47.4% + 120px);bottom:auto}
 .rv-dlg .agree{margin-top:12px;font-size:12.5px}
 .rv-dlg .agree a{font-size:11.5px}
 .agree-txt{font-size:11.5px}
+
+/* ══ 다듬기: 흰 배경, 숫자 모양, 여백, 중복 정리 ══ */
+/* 배경: 누런 기를 뺀다. 흰색이 기본, 아이보리는 아주 옅게, 사진 자리도 무채색 */
+:root{--bg:#fff;--tint:#f7f7f6;--card:#f1f1f0;--line:#ebebea;--i1:#fff;--i2:#f6f6f5;--i3:#ececeb;--p1:#fff;--p2:#f6f6f5;--p3:#eeeeed;--liner:#e6e6e4}
+html[data-bg="ivory"]{--bg:#fdfcfa;--tint:#f7f5f1;--card:#f1eee9;--line:#ebe7e0;--i1:#fdfcfa;--i2:#f5f2ed;--i3:#ebe7df;--p1:#fcfbf8;--p2:#f4f1eb;--p3:#ece8e0;--liner:#e6e0d5}
+html{background:#efefee}
+.ph{background:linear-gradient(160deg,#f0f0ef,#dcdcda)}
+.env-card{background:#fff}
+dialog{background:#fff}
+
+/* 숫자: 이 서체의 기본 숫자는 1이 I, 0이 O 처럼 보여서 높이가 고른 숫자로 바꾼다 */
+.cal,.count b,.cover-dd,.tl time,.month,.c-en,.env-card span,.env-date,.wd-when,.c-when{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.count b{font-feature-settings:"lnum" 1,"tnum" 1}
+
+/* 예식 안내 */
+.wd-when{font-size:15.5px;font-weight:500;line-height:1.9;margin-bottom:34px}
+.month{font-size:26px;letter-spacing:.14em;margin-bottom:20px;color:var(--ink)}
+.family{padding-bottom:64px}
+.family .btn{margin-top:26px!important}
+
+/* 여백: 구간 사이가 너무 벌어진 곳 */
+section{padding:66px 30px}
+.ttl{margin-bottom:34px}
+.gb{min-height:0}
+.gb article{min-height:132px;font-family:var(--myeong)}
+.pager:empty{display:none}
+.ending{padding-bottom:40px}
+.foot{padding:26px 32px 96px}
+.cover{padding-top:56px}
+
+/* 공유 버튼 */
+.share i{color:var(--ink)}
+.share i svg{display:block}
 </style>
 </head>
 <body class="locked">
 
 <script>/* 시안(A·B·C)과 배경색을 첫 그리기 전에 적용 */
 (function(){var d=document.documentElement,q=new URLSearchParams(location.search);
-var v=(q.get("v")||localStorage.getItem("wed-v")||"a").toLowerCase(),bg=q.get("bg")||localStorage.getItem("wed-bg")||"ivory";
+var v=(q.get("v")||localStorage.getItem("wed-v")||"a").toLowerCase(),bg=q.get("bg")||localStorage.getItem("wed-bg2")||"white";
 d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")||localStorage.getItem("wed-seal")||"white";})();</script>
 
 <div id="intro">
@@ -714,14 +747,13 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
   <div class="family">
     <div class="row rv"><span>○○○ · ○○○의 아들</span><b>동환</b></div>
     <div class="row rv"><span>○○○ · ○○○의 딸</span><b>주민</b></div>
-    <hr class="rv">
-    <p class="rv">2027년 3월 21일 일요일 오후 2시 30분<br>스타시티아트홀 (스타시티영존 5층)</p>
     <button class="btn rv" style="margin-top:30px" id="callOpen">축하 연락하기</button>
   </div>
 
   <section class="dark wd">
     <div class="ttl rv" data-ko="예식 안내">Wedding Day</div>
-    <div class="month rv">3</div>
+    <p class="wd-when rv">2027년 3월 21일 일요일 오후 2시 30분<br>스타시티아트홀 (스타시티영존 5층)</p>
+    <div class="month rv">2027. 03</div>
     <div class="cal rv" id="cal"></div>
     <div class="count rv" id="count">
       <div><b data-u="d">0</b><small>Days</small></div><i>:</i>
@@ -809,8 +841,8 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
 
   <footer class="foot" id="foot">
     <div class="share">
-      <button id="kakao"><i>K</i>카카오톡</button>
-      <button id="copyLink"><i>⌁</i>링크 복사</button>
+      <button id="kakao"><i><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.700 4.200 5.900L6.400 20.300c-.1.400.3.700.7.500l4-2.600c.3 0 .6.1.9.1 5 0 9-3.100 9-7S17 4 12 4Z"/></svg></i>카카오톡</button>
+      <button id="copyLink"><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></i>링크 복사</button>
     </div>
     <div class="brand">D &amp; J</div>
   </footer>
@@ -919,7 +951,7 @@ if (V === "c") {                                       // C: 봉투 없이 바�
 document.querySelectorAll("#vbar [data-v]").forEach((b) => { b.classList.toggle("on", b.dataset.v === V); b.onclick = () => { localStorage.setItem("wed-v", b.dataset.v); location.href = location.pathname; }; });
 (() => {
   const sw = [...document.querySelectorAll("#vbar [data-bg]")], set = () => sw.forEach((x) => x.classList.toggle("on", x.dataset.bg === document.documentElement.dataset.bg));
-  sw.forEach((b) => { b.onclick = () => { document.documentElement.dataset.bg = b.dataset.bg; localStorage.setItem("wed-bg", b.dataset.bg); set(); }; }); set();
+  sw.forEach((b) => { b.onclick = () => { document.documentElement.dataset.bg = b.dataset.bg; localStorage.setItem("wed-bg2", b.dataset.bg); set(); }; }); set();
 })();
 (() => {
   const sw = [...document.querySelectorAll("#vbar [data-seal]")], set = () => sw.forEach((x) => x.classList.toggle("on", x.dataset.seal === document.documentElement.dataset.seal));
