@@ -711,7 +711,7 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
   <button class="sw" data-bg="blush" style="background:#f1d6d2" aria-label="블러쉬"></button><hr>
   <button class="sw" data-seal="white" style="background:#f6f4f0;border-radius:50%" aria-label="흰 도장"></button>
   <button class="sw" data-seal="red" style="background:#a3202e;border-radius:50%" aria-label="버건디 도장"></button><hr>
-  <button data-bgm="0" aria-label="음악 1">♪1</button><button data-bgm="1" aria-label="음악 2">♪2</button><button data-bgm="2" aria-label="음악 3">♪3</button><button data-bgm="3" aria-label="음악 4">♪4</button>
+  <button data-bgm="0" aria-label="음악 1">♪1</button><button data-bgm="1" aria-label="음악 2">♪2</button><button data-bgm="2" aria-label="음악 3">♪3</button><button data-bgm="3" aria-label="음악 4">♪4</button><button data-bgm="4" aria-label="음악 5">♪5</button><button data-bgm="5" aria-label="음악 6">♪6</button><button data-bgm="6" aria-label="음악 7">♪7</button><button data-bgm="7" aria-label="음악 8">♪8</button>
 </nav>
 
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -1048,6 +1048,11 @@ const TRACKS = [
   ["/assets/bgm2.mp3", "사티 · 짐노페디 1번"],      // Robin Alciatore 연주
   ["/assets/bgm3.mp3", "쇼팽 · 녹턴 Op.9-2"],       // Peter Johnston 연주
   ["/assets/bgm4.mp3", "슈만 · 트로이메라이"],      // Musopen 녹음
+  // ── 봄 느낌 ──
+  ["/assets/bgm5.mp3", "비발디 · 사계 봄 1악장"],        // Modena Chamber Orchestra
+  ["/assets/bgm6.mp3", "베토벤 · 바이올린 소나타 봄"],   // Op.24 1악장
+  ["/assets/bgm7.mp3", "그리그 · 아침의 기분"],          // Musopen Symphony Orchestra
+  ["/assets/bgm8.mp3", "모차르트 · 피아노 소나타 K.545"],
 ];
 let track = Math.max(0, Math.min(TRACKS.length - 1, +(localStorage.getItem("wed-bgm") || 0)));   // 0부터 센다. 주소의 ?bgm=2 는 1부터
 if (new URLSearchParams(location.search).get("bgm")) track = Math.max(0, Math.min(TRACKS.length - 1, +new URLSearchParams(location.search).get("bgm") - 1));
