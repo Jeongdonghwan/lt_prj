@@ -590,7 +590,7 @@ section{padding:66px 30px}
 
 /* ══ 무채색 포인트, 표지 전용 꽃잎 ══ */
 #fx{transition:opacity .7s ease}
-#fx.off{opacity:0}
+#fx.off{opacity:.5}   /* 본문에서는 꽃잎을 반쯤 옅게 (글자를 가리지 않게) */
 .c-en{color:var(--sub);margin:12px 0 0}
 .quote small,.ending small,.tl time{color:var(--sub)}
 .btn{border-color:var(--ink);color:var(--ink)}
@@ -1035,7 +1035,7 @@ const FX = (() => {
     raf = parts.length ? requestAnimationFrame(frame) : 0;
   }
   const run = () => { if (!raf && !matchMedia("(prefers-reduced-motion: reduce)").matches) raf = requestAnimationFrame(frame); };
-  // 표지를 벗어나면 꽃잎을 감춰 본문 글자를 가리지 않게 한다 (색종이도 같이 가려짐)
+  // 표지를 벗어나면 꽃잎을 옅게 해서 본문 글자를 가리지 않게 한다
   const onCover = () => cv.classList.toggle("off", scrollY > innerHeight * .55);
   addEventListener("scroll", onCover, { passive: true });
   return { burst, petals, get petalsOn() { return petalsOn; } };
