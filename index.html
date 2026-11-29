@@ -384,7 +384,7 @@ main>*{order:50}
 .cover{order:1}.greet{order:2}.quote{order:3}.family{order:5}.wd{order:6}
 .sec-rsvp{order:7}.sec-book{order:8}.timeline{order:9}
 .sec-snap{order:10}.loc{order:11}.acc{order:12}.sec-gb{order:13}
-html{--cacc:#8a6f52}
+html{--cacc:#262422}
 .ttl{font-family:var(--myeong);font-weight:400;font-size:19px;letter-spacing:.06em!important;text-transform:none;color:var(--cacc)}
 .ttl::after{display:none}
 section{padding:76px 30px}
@@ -587,6 +587,14 @@ section{padding:66px 30px}
 /* 공유 버튼 */
 .share i{color:var(--ink)}
 .share i svg{display:block}
+
+/* ══ 무채색 포인트, 표지 전용 꽃잎 ══ */
+#fx{transition:opacity .7s ease}
+#fx.off{opacity:0}
+.c-en{color:var(--sub);margin:12px 0 0}
+.quote small,.ending small,.tl time{color:var(--sub)}
+.btn{border-color:var(--ink);color:var(--ink)}
+.btn:hover,.btn:active{background:var(--ink);color:#fff}
 </style>
 </head>
 <body class="locked">
@@ -716,7 +724,6 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
   <section class="cover">
     <div class="c-only c-head">정동환<span class="hrt">♥</span>방주민 결혼합니다.</div>
     <div class="c-only c-en">- Sun, Mar 21st, 2027 -</div>
-    <div class="c-only c-tag">Two paths, one promise,<br>and every day after, together.</div>
     <div class="names rv ab-only">Jung Dong Hwan<i>&amp;</i>Bang Ju Min</div>
     <div class="ph rv" data-l="MAIN PHOTO"></div>
     <div class="c-only c-when">2027년 3월 21일 일요일 오후 2시 30분<br>스타시티아트홀</div>
@@ -1028,6 +1035,9 @@ const FX = (() => {
     raf = parts.length ? requestAnimationFrame(frame) : 0;
   }
   const run = () => { if (!raf && !matchMedia("(prefers-reduced-motion: reduce)").matches) raf = requestAnimationFrame(frame); };
+  // 표지를 벗어나면 꽃잎을 감춰 본문 글자를 가리지 않게 한다 (색종이도 같이 가려짐)
+  const onCover = () => cv.classList.toggle("off", scrollY > innerHeight * .55);
+  addEventListener("scroll", onCover, { passive: true });
   return { burst, petals, get petalsOn() { return petalsOn; } };
 })();
 $("#petalBtn").addEventListener("click", (e) => { FX.petals(!FX.petalsOn); e.currentTarget.classList.toggle("on", FX.petalsOn); });
