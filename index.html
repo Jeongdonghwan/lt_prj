@@ -524,9 +524,36 @@ html[data-v="b"] .env-names{font-size:18.5px;color:#262220}
 /* svh 를 모르는 구형 안드로이드 웹뷰(카카오톡 안 브라우저 포함) */
 @supports not (height:1svh){
   body.locked{height:100vh}
-  html[data-v="b"] .env-names{bottom:15vh}
-  html[data-v="b"] .env-date{bottom:10.5vh}
 }
+
+/* ══ B안 배치: 도장을 화면 47% 높이에 두고, 문구는 그 위, 이름·날짜는 바로 아래 (화면 높이가 달라도 같이 움직임) ══ */
+html[data-v="b"] .wax{top:47.4%;width:112px;height:112px}
+html[data-v="b"] .env-motto{top:calc(47.4% - 142px)}
+html[data-v="b"] .env-names{top:calc(47.4% + 84px);bottom:auto}
+html[data-v="b"] .env-date{top:calc(47.4% + 120px);bottom:auto}
+@media (max-height:620px){
+  html[data-v="b"] .wax{width:96px;height:96px}
+  html[data-v="b"] .env-motto{top:calc(47.4% - 122px)}
+  html[data-v="b"] .env-names{top:calc(47.4% + 68px)}
+  html[data-v="b"] .env-date{top:calc(47.4% + 100px)}
+}
+
+/* ══ 참석 여부 창: 작게 ══ */
+.rv-dlg{width:min(80vw,310px);padding:28px 20px 18px}
+.rv-dlg h3{font-size:15.5px;margin-bottom:14px}
+.rv-dlg .dx{top:6px;right:10px;font-size:24px}
+.rv-dlg .lead{font-size:13px;line-height:1.75;padding-bottom:16px}
+.rv-dlg .facts{font-size:12.5px;line-height:1.9;padding:14px 2px 2px}
+.rv-dlg .facts i{width:18px;font-size:11.5px}
+.rv-dlg .go{margin-top:14px;padding:11px;font-size:14px}
+#rsvpIntro .go{margin-top:14px;padding:10px 32px}
+.rv-dlg .today{margin-top:12px;font-size:12px}
+.rv-dlg label.k{font-size:13px;margin:12px 0 5px}
+.rv-dlg .opt span{padding:8px 0;font-size:13.5px}
+.rv-dlg .field{height:40px;font-size:14px;padding:8px 12px}
+.rv-dlg .agree{margin-top:12px;font-size:12.5px}
+.rv-dlg .agree a{font-size:11.5px}
+.agree-txt{font-size:11.5px}
 </style>
 </head>
 <body class="locked">
@@ -547,13 +574,13 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
         <b>Dong Hwan<i>&amp;</i>Ju Min</b>
         <span>21 · 03 · 2027</span>
       </div>
-      <div class="env-front"><svg class="vb" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice">
+      <div class="env-front"><svg class="vb" viewBox="0 0 390 844" preserveAspectRatio="none">
         <rect class="pp3" filter="url(#paper)" width="390" height="844"/>
         <!-- 아래 덮개: 양옆에서 부드럽게 올라와 가운데에서 만나는 곡선 -->
         <g class="sh-up">
-          <path class="pp2" filter="url(#paper)" d="M0 844 V590 C70 520 140 462 195 452 C250 462 320 520 390 590 V844Z"/>
+          <path class="pp2" filter="url(#paper)" d="M0 844 V520 C70 450 140 392 195 382 C250 392 320 450 390 520 V844Z"/>
         </g>
-        <path class="emboss-l" d="M0 590 C70 520 140 462 195 452 C250 462 320 520 390 590"/>
+        <path class="emboss-l" d="M0 520 C70 450 140 392 195 382 C250 392 320 450 390 520"/>
       </svg><svg class="va" viewBox="0 0 100 100" preserveAspectRatio="none">
         <path class="pp" filter="url(#paper)" d="M0 0 L44.5 51.5 Q50 57.5 55.5 51.5 L100 0 V100 H0Z"/>
         <path class="pp2" filter="url(#paper)" d="M0 100 L45 60.5 Q50 56 55 60.5 L100 100Z"/>
@@ -561,11 +588,11 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
         <path class="seam-hi" d="M0 100 L45 60.5 Q50 56 55 60.5 L100 100" transform="translate(0 .5)"/>
         <path class="seam" d="M0 0 L44.5 51.5 Q50 57.5 55.5 51.5 L100 0"/>
       </svg></div>
-      <div class="env-flap"><svg class="vb" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice">
+      <div class="env-flap"><svg class="vb" viewBox="0 0 390 844" preserveAspectRatio="none">
         <!-- 위 덮개: 아래가 원호로 둥글게 떨어진다 -->
-        <path class="pp" filter="url(#paper)" d="M0 0 H390 V330 A206 206 0 0 1 0 330Z"/>
-        <path class="emboss-d" d="M390 318 A206 206 0 0 1 0 318" opacity=".7"/>
-        <path class="emboss-l" d="M390 319.2 A206 206 0 0 1 0 319.2"/>
+        <path class="pp" filter="url(#paper)" d="M0 0 H390 V260 A206 206 0 0 1 0 260Z"/>
+        <path class="emboss-d" d="M390 248 A206 206 0 0 1 0 248" opacity=".7"/>
+        <path class="emboss-l" d="M390 249.2 A206 206 0 0 1 0 249.2"/>
       </svg><svg class="va" viewBox="0 0 100 100" preserveAspectRatio="none">
         <path class="pp" filter="url(#paper)" d="M0 0 H100 L55.8 91.5 Q50 101 44.2 91.5Z"/>
         <path class="seam-hi" d="M2.2 1.5 H97.8 L55 88 Q50 96 45 88Z" opacity=".7"/>
