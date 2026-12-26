@@ -298,6 +298,18 @@ html[data-seal="red"]{--wax:#b72838;--wax-amb:#84202b;--wax-hi:#ffd8d2;--wax-sh:
 /* ══ 인트로 공통 ══ */
 #intro{pointer-events:auto;overflow:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
 #intro.gone{opacity:0;visibility:hidden}
+/* C안: 웨딩홀 양문이 안쪽으로 열리며 사진이 드러남 */
+#doors{display:none;position:fixed;inset:0;z-index:51;max-width:440px;margin:0 auto;perspective:1100px;overflow:hidden;background:#1b1a18;transition:background 1.2s ease .3s}
+html[data-v="c"] #doors{display:block}
+#doors.open{background:transparent;pointer-events:none}
+#doors i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(#c8b083,#a48a5c) no-repeat,linear-gradient(90deg,rgba(60,50,35,.10),transparent 14%,transparent 86%,rgba(60,50,35,.12)),#f2eee6;background-size:5px 84px,auto,auto;transition:transform 2.1s cubic-bezier(.65,0,.25,1),filter 2.1s ease;box-shadow:inset 0 0 0 1px #d6cec0}
+#doors i:first-child{left:0;transform-origin:0 50%;background-position:calc(100% - 22px) 52%,0 0,0 0}
+#doors i:last-child{right:0;transform-origin:100% 50%;background-position:22px 52%,0 0,0 0}
+#doors i::before,#doors i::after{content:"";position:absolute;left:15%;right:15%;border:1px solid #d3cabb;box-shadow:inset 0 0 0 7px #f2eee6,inset 0 0 0 8px #ddd5c7,inset 3px 3px 9px rgba(70,55,35,.07)}
+#doors i::before{top:6%;bottom:53%}#doors i::after{top:53%;bottom:6%}
+#doors.open i{filter:brightness(.82)}
+#doors.open i:first-child{transform:rotateY(104deg)}
+#doors.open i:last-child{transform:rotateY(-104deg)}
 /* 편지가 열린 뒤 전체 화면 사진 + 필기체 → 탭하거나 잠시 뒤 본문 */
 #splash{position:fixed;inset:0;z-index:49;max-width:440px;margin:0 auto;background:#f4f1ec;display:flex;align-items:flex-end;justify-content:center;transition:opacity 1s ease}
 #splash::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:2/3;background:url(/assets/splash.jpg) center/cover;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
@@ -621,6 +633,7 @@ body{font-family:var(--myeong);font-weight:400;letter-spacing:-.015em;line-heigh
 var v=(q.get("v")||localStorage.getItem("wed-v")||"a").toLowerCase(),bg=q.get("bg")||localStorage.getItem("wed-bg2")||"white";
 d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")||localStorage.getItem("wed-seal")||"white";})();</script>
 
+<div id="doors"><i></i><i></i></div>
 <div id="splash"><p>We’re getting<br>Married!</p></div>
 <div id="intro">
   <div class="env-stage">
@@ -966,7 +979,9 @@ function openEnvelope(byTap) {
 }
 if (V === "c") {                                       // C: 봉투 없이 바로 표지
   opened = true; $("#intro").remove();
-  splash(() => { reveal(); toast("배경음악이 준비되었습니다 · 화면을 터치해 주세요"); });
+  setTimeout(() => $("#doors").classList.add("open"), 700);        // 문이 열리고
+  setTimeout(() => splash(() => { reveal(); toast("배경음악이 준비되었습니다 · 화면을 터치해 주세요"); }), 1700);  // 사진 위에 글씨
+  setTimeout(() => $("#doors").remove(), 3200);
 } else { $("#seal").addEventListener("click", () => openEnvelope(true)); setTimeout(() => openEnvelope(false), 1500); }
 
 // 시안 전환 바
