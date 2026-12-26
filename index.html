@@ -572,6 +572,7 @@ html[data-v="b"] .env-names{font-size:18.5px;color:#262220}
 .foot{order:15}
 .rv-dlg .go{background:var(--cacc)}
 .rv-dlg .opt input:checked+span{background:var(--cacc);border-color:var(--cacc)}
+html:not([data-dev]) .vbar{display:none}
 .vbar{max-width:calc(100vw - 12px);overflow-x:auto;scrollbar-width:none}
 .vbar::-webkit-scrollbar{display:none}
 .vbar button{flex:none}
@@ -683,7 +684,7 @@ body{font-family:var(--myeong);font-weight:400;letter-spacing:-.015em;line-heigh
 
 <script>/* 시안(A·B·C)과 배경색을 첫 그리기 전에 적용 */
 (function(){var d=document.documentElement,q=new URLSearchParams(location.search);
-var v=(q.get("v")||localStorage.getItem("wed-v")||"a").toLowerCase(),bg=q.get("bg")||localStorage.getItem("wed-bg2")||"white";
+var v=(q.get("v")||"a").toLowerCase(),bg=q.get("bg")||"white";if(q.has("dev"))d.dataset.dev=1;
 if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")||localStorage.getItem("wed-seal")||"white";})();</script>
 
 <div id="doors"><u></u><u></u><u></u><i></i><i></i><b><small>2027. 03. 21</small><em>Dong Hwan <span>&amp;</span> Ju Min</em><small>We invite you to our wedding</small></b></div>
@@ -929,6 +930,7 @@ if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.te
       <button id="kakao"><i><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.700 4.200 5.900L6.400 20.300c-.1.400.3.700.7.500l4-2.600c.3 0 .6.1.9.1 5 0 9-3.100 9-7S17 4 12 4Z"/></svg></i>카카오톡</button>
       <button id="copyLink"><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></i>링크 복사</button>
     </div>
+  <p style="margin:26px 0 0;font-size:10.5px;opacity:.6">Music: “Clear Waters” Kevin MacLeod (incompetech.com) · CC BY 4.0</p>
   </footer>
 </main>
 
@@ -1163,7 +1165,7 @@ const TRACKS = [
   ["/assets/bgm30.mp3", "맑은 물결 (Clear Waters)"],
   ["/assets/bgm31.mp3", "가벼운 발걸음 (Easy Lemon)"],
 ];
-let track = Math.max(0, Math.min(TRACKS.length - 1, +(localStorage.getItem("wed-bgm") || 0)));   // 0부터 센다. 주소의 ?bgm=2 는 1부터
+let track = 29;   // 확정: ♪30 Clear Waters   // 0부터 센다. 주소의 ?bgm=2 는 1부터
 if (new URLSearchParams(location.search).get("bgm")) track = Math.max(0, Math.min(TRACKS.length - 1, +new URLSearchParams(location.search).get("bgm") - 1));
 const music = (() => {
   let on = false, started = false, audio;
