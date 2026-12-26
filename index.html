@@ -382,7 +382,7 @@ html[data-v="c"] #intro{display:none}
 main{display:flex;flex-direction:column}
 main>*{order:50}
 .cover{order:1}.greet{order:2}.quote{order:3}.family{order:5}.wd{order:6}
-.sec-rsvp{order:7}.sec-book{order:8}.timeline{order:9}
+.sec-rsvp{order:7}.sec-book{order:8}
 .sec-snap{order:10}.loc{order:11}.acc{order:12}.sec-gb{order:13}
 html{--cacc:#262422}
 .ttl{font-family:var(--myeong);font-weight:400;font-size:19px;letter-spacing:.06em!important;text-transform:none;color:var(--cacc)}
@@ -410,13 +410,6 @@ section{padding:76px 30px}
 .book .ph{width:100%!important;aspect-ratio:1!important;margin:0!important}
 .book.less button:nth-child(n+10){display:none}
 .more{margin-top:22px}
-.tl{position:relative;text-align:left;max-width:270px;margin:0 auto;padding-left:26px;border-left:1px solid var(--line)}
-.tl div{position:relative;padding-bottom:34px}
-.tl div:last-child{padding-bottom:0}
-.tl div::before{content:"";position:absolute;left:-30px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--cacc,var(--ink))}
-.tl time{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.08em;color:var(--cacc,var(--sub))}
-.tl b{display:block;font-weight:500;font-size:15px}
-.tl span{font-size:13px;color:var(--sub)}
 .btn{border-color:var(--cacc);color:var(--cacc)}
 .btn:hover,.btn:active{background:var(--cacc);color:#fff}
 
@@ -478,7 +471,6 @@ html[data-v="b"] .env-names{font-size:18.5px;color:#262220}
 .rsvp label.k{font-size:13.5px;font-weight:700}.opt span,.rsvp .field,.snap .field{font-size:14.5px;font-weight:500}
 .opt span{color:var(--sub)}.agree{font-size:13px}
 .snap small{font-size:12.5px;color:var(--sub)}.pick span{font-size:14.5px;font-weight:600}
-.tl b{font-weight:700;font-size:16px}.tl time{font-weight:700;font-size:16px}.tl span{font-size:14px;font-weight:500}
 .share{font-size:13.5px;font-weight:600}
 .c-head{font-weight:700;font-size:20px}
 .c-en{font-size:17px;font-weight:600}
@@ -612,7 +604,6 @@ body{font-family:var(--myeong);font-weight:400;letter-spacing:-.015em;line-heigh
 .count small{font-weight:600;letter-spacing:.12em}
 .cover-dd{font-size:13px;font-weight:600;letter-spacing:.14em}
 .family .row b,.tl b,.loc h3,.way h4,.acc summary{font-weight:600}
-.tl time{font-weight:600;font-size:15px;letter-spacing:.02em}
 .btn{font-family:var(--myeong);font-weight:600;letter-spacing:0}
 .maps a,.acc .row button,.share,.rv-dlg h3,.rv-dlg .go,.rv-dlg label.k,dialog h3,.close{font-family:var(--myeong)}
 .rv-dlg h3,dialog h3{font-weight:700;letter-spacing:-.01em}
@@ -768,13 +759,6 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
     <small class="rv">— 동환 &amp; 주민</small>
   </section>
 
-  <section class="timeline">
-    <div class="ttl rv" data-ko="우리의 시간">Our Story</div>
-    <div class="tl rv">
-      <div><time>20○○. ○○. ○○</time><b>첫 만남</b><span>날짜와 한 줄 이야기를 알려주세요</span></div>
-      <div><time>2027. 03. 21</time><b>Wedding Day</b><span>오늘부터 부부가 됩니다</span></div>
-    </div>
-  </section>
 
   <div class="family">
     <div class="row rv"><span>○○○ · ○○○의 아들</span><b>동환</b></div>
