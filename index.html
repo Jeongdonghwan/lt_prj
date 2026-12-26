@@ -88,6 +88,14 @@ dialog h3{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing
 .lb.show{display:grid}
 .gal{position:fixed;inset:0;z-index:59;max-width:440px;margin:0 auto;background:var(--bg);display:none;overflow-y:auto;overscroll-behavior:contain;padding:56px 10px 40px}
 .gal.show{display:block}
+#lb .ph{position:absolute;inset:0;width:auto;max-width:none;aspect-ratio:auto}
+#lb{background:#111}
+#lb .x{z-index:1;color:#fff}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;font-size:34px;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.55)}
+#lb .nav[data-d="-1"]{left:0}#lb .nav[data-d="1"]{right:0}
+#lb small{position:absolute;top:24px;left:0;right:0;text-align:center;font-size:12px;color:#fff;text-shadow:0 0 5px rgba(0,0,0,.6);pointer-events:none}
+@keyframes lbL{from{transform:translateX(40px);opacity:0}}
+@keyframes lbR{from{transform:translateX(-40px);opacity:0}}
 .gal .x{position:fixed;top:10px;right:max(14px,calc(50vw - 206px));font-size:30px;color:var(--ink);z-index:1}
 .gal-g{columns:2;column-gap:6px}
 .gal-g button{display:block;width:100%;margin-bottom:6px;break-inside:avoid}
@@ -973,7 +981,7 @@ if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.te
 </dialog>
 
 <div class="gal" id="gal"><button class="x" aria-label="닫기">×</button><div class="gal-g"></div></div>
-<div class="lb" id="lb"><button class="x" aria-label="닫기">×</button><div class="ph"></div></div>
+<div class="lb" id="lb"><div class="ph"></div><button class="x" aria-label="닫기">×</button><button class="nav" data-d="-1" aria-label="이전 사진">‹</button><button class="nav" data-d="1" aria-label="다음 사진">›</button><small></small></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1196,13 +1204,18 @@ const GALLERY = [["01.jpg","2336/3536"],["02.jpg","2336/3504"],["03.jpg","3504/2
   for (let i = 0; i < n; i++) rows[i % 2].push(cell(i));
   $("#flow").innerHTML = rows.map((r, k) => `<div class="flow-row${k ? " r" : ""}">${r.join("")}${r.join("").replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div>`).join("");
 }
-const openLb = (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  const i = +b.dataset.n, ph = $("#lb .ph");
-  ph.style.background = GALLERY[i] ? `url(/assets/gallery/${GALLERY[i][0]}) center/contain no-repeat` : "";
-  ph.dataset.l = GALLERY[i] ? "" : String(i + 1).padStart(2, "0");
+// 크게 보기: 화면 가득, 좌우로 밀거나 ‹ › 로 넘긴다
+let lbI = 0;
+const showLb = (i, dir = 0) => {
+  const n = GALLERY.length || 12, ph = $("#lb .ph");
+  lbI = (i + n) % n;
+  ph.style.background = GALLERY[lbI] ? `url(/assets/gallery/${GALLERY[lbI][0]}) center/contain no-repeat` : "";
+  ph.dataset.l = GALLERY[lbI] ? "" : String(lbI + 1).padStart(2, "0");
+  ph.style.animation = "none"; void ph.offsetWidth; ph.style.animation = dir ? `${dir > 0 ? "lbL" : "lbR"} .28s ease` : "";
+  $("#lb small").textContent = `${lbI + 1} / ${n}`;
   $("#lb").classList.add("show");
 };
+const openLb = (e) => { const b = e.target.closest("button"); if (b) showLb(+b.dataset.n); };
 $("#flow").addEventListener("click", openLb);
 $(".gal-g").addEventListener("click", openLb);
 $("#galAll").addEventListener("click", () => {
@@ -1211,7 +1224,17 @@ $("#galAll").addEventListener("click", () => {
   $("#gal").classList.add("show");
 });
 $("#gal .x").addEventListener("click", () => $("#gal").classList.remove("show"));
-$("#lb").addEventListener("click", () => $("#lb").classList.remove("show"));
+{
+  const lb = $("#lb"); let x0 = null, swiped = false;
+  lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; swiped = false; }, { passive: true });
+  lb.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { swiped = true; showLb(lbI + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); } });
+  lb.addEventListener("click", (e) => {
+    if (swiped) { swiped = false; return; }
+    const d = e.target.dataset.d;
+    if (d) showLb(lbI + +d, +d); else lb.classList.remove("show");
+  });
+  addEventListener("keydown", (e) => { if (!lb.classList.contains("show")) return; if (e.key === "ArrowRight") showLb(lbI + 1, 1); if (e.key === "ArrowLeft") showLb(lbI - 1, -1); if (e.key === "Escape") lb.classList.remove("show"); });
+}
 
 
 // 서버 통신 (app.py). 파일로만 열었을 때는 실패하므로 안내만 띄운다
