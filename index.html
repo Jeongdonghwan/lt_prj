@@ -1353,7 +1353,7 @@ document.addEventListener("click", (e) => {
 $("#copyLink").addEventListener("click", () => copyText(location.href.split("?")[0]).then(() => toast("링크가 복사되었습니다"), () => toast("복사하지 못했습니다")));
 // 카카오톡 공유: 사진 + 제목 + 버튼 2개 카드. 키가 비어 있으면 휴대폰 기본 공유창으로 대신한다
 // 카카오 개발자 콘솔에서 앱을 만들고 JavaScript 키를 넣는다. 콘솔의 사이트 도메인에 이 청첩장 주소와 https://map.kakao.com 을 등록해야 버튼이 열린다
-const KAKAO_KEY = "";
+const KAKAO_KEY = "1ab2a325313f7195e9fbcd46a471b655";
 $("#kakao").addEventListener("click", async () => {
   const url = location.origin + "/";
   if (!KAKAO_KEY) return navigator.share ? navigator.share({ title: document.title, url }) : toast("카카오 앱 키 연결 후 동작합니다");
