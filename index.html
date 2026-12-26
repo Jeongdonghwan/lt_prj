@@ -399,11 +399,13 @@ section{padding:76px 30px}
 .wd{background:var(--tint)}
 .month{color:var(--cacc)}
 .cal .on::before{background:var(--cacc)}
-.pager#pager{display:none}
-.book{grid-template-columns:repeat(3,1fr);gap:4px;min-height:0}
-.book .ph{width:100%!important;aspect-ratio:1!important;margin:0!important}
-.book.less button:nth-child(n+10){display:none}
-.more{margin-top:22px}
+.flow{margin:0 -30px;overflow:hidden;display:grid;gap:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.flow-row{display:flex;width:max-content;animation:flowL 60s linear infinite}
+.flow-row.r{animation-name:flowR}
+.flow-row button{display:block;margin-right:8px;flex:none}
+.flow .ph,.flow img{display:block;height:150px;width:auto;aspect-ratio:var(--r,3/4);object-fit:cover}
+@keyframes flowL{to{transform:translateX(-50%)}}
+@keyframes flowR{from{transform:translateX(-50%)}to{transform:none}}
 .btn{border-color:var(--cacc);color:var(--cacc)}
 .btn:hover,.btn:active{background:var(--cacc);color:#fff}
 
@@ -733,7 +735,7 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
     <div class="c-only c-head">정동환<span class="hrt">♥</span>방주민 결혼합니다.</div>
     <div class="c-only c-en">- Sun, Mar 21st, 2027 -</div>
     <div class="names rv ab-only">Jung Dong Hwan<i>&amp;</i>Bang Ju Min</div>
-    <div class="ph" style="background:url(/assets/main.jpg) 50% 18%/cover"></div>
+    <div class="ph" style="background:url(/assets/main.jpg) 50% 50%/cover"></div>
     <div class="c-only c-when">2027년 3월 21일 일요일 오후 2시 30분<br>스타시티아트홀</div>
     <div class="when rv ab-only">Starcity Art Hall<br>2027. 3. 21. Sun 2:30 PM</div>
     <div class="cover-dd" id="coverDd"></div>
@@ -746,7 +748,7 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
   </section>
 
   <section class="quote">
-    <img class="q-ph" src="/assets/quote.jpg" alt="동환과 주민" loading="lazy" width="2336" height="3504">
+    <img class="q-ph" src="/assets/quote.jpg" alt="동환과 주민" loading="lazy" width="2055" height="2628">
     <p class="rv">함께 걷는 길이라면<br>어디든 좋은 날입니다.</p>
     <small class="rv">— 동환 &amp; 주민</small>
   </section>
@@ -774,9 +776,7 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
 
   <section class="sec-book">
     <div class="ttl rv" data-ko="갤러리">Photo Book</div>
-    <div class="pager rv" id="pager"></div>
-    <div class="book rv" id="book"></div>
-    <button class="btn more" id="bookMore">더 보기</button>
+    <div class="flow rv" id="flow"></div>
   </section>
 
   <section class="loc" style="padding-top:20px">
@@ -1113,23 +1113,24 @@ function pager(el, pages, cur, go) {
   el.onclick = (e) => { const p = e.target.dataset.p; if (p !== undefined) go(+p); };
 }
 
-// 포토북 (자리표시, 사진 넣으면 background-image로 교체)
-const SHAPES = [["82%", "3/4", "0 0 0 auto"], ["100%", "4/3", "14px 0 0"], ["82%", "3/4", "0 0 0 auto"], ["74%", "3/4", "6px auto 0"], ["100%", "4/3", "0"], ["82%", "4/5", "0 auto"]];
-const PHOTOS = 12;
-function book(p) {
-  $("#book").innerHTML = Array.from({ length: 6 }, (_, i) => {
-    const n = p * 6 + i; if (n >= PHOTOS) return "";
-    const [w, r, m] = SHAPES[i];
-    return `<button data-n="${n + 1}"><div class="ph" style="--w:${w};--r:${r};--m:${m}" data-l="${String(n + 1).padStart(2, "0")}"></div></button>`;
-  }).join("");
-  pager($("#pager"), Math.ceil(PHOTOS / 6), p, book);
-}
+// 갤러리: 두 줄이 서로 반대로 가로로 흐른다. 사진은 assets/gallery/ 에 넣고 이름을 GALLERY 에 적는다 (비어 있으면 자리표시 12칸)
+const GALLERY = [];
 {
-  $("#book").innerHTML = Array.from({ length: PHOTOS }, (_, n) => `<button data-n="${n + 1}"><div class="ph" data-l="${String(n + 1).padStart(2, "0")}"></div></button>`).join("");
-  $("#book").classList.add("less");
-  $("#bookMore").onclick = (e) => { $("#book").classList.remove("less"); e.currentTarget.remove(); };
+  const n = GALLERY.length || 12, R = ["3/4", "4/5", "3/4", "4/3"];
+  const cell = (i) => GALLERY[i]
+    ? `<button data-n="${i}"><img src="/assets/gallery/${GALLERY[i]}" alt="" loading="lazy"></button>`
+    : `<button data-n="${i}"><div class="ph" style="--r:${R[i % 4]}" data-l="${String(i + 1).padStart(2, "0")}"></div></button>`;
+  const rows = [[], []];
+  for (let i = 0; i < n; i++) rows[i % 2].push(cell(i));
+  $("#flow").innerHTML = rows.map((r, k) => `<div class="flow-row${k ? " r" : ""}">${r.join("")}${r.join("").replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div>`).join("");
 }
-$("#book").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("#lb .ph").dataset.l = b.dataset.n.padStart(2, "0"); $("#lb").classList.add("show"); });
+$("#flow").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.n, ph = $("#lb .ph");
+  ph.style.background = GALLERY[i] ? `url(/assets/gallery/${GALLERY[i]}) center/contain no-repeat` : "";
+  ph.dataset.l = GALLERY[i] ? "" : String(i + 1).padStart(2, "0");
+  $("#lb").classList.add("show");
+});
 $("#lb").addEventListener("click", () => $("#lb").classList.remove("show"));
 
 // 연락하기
