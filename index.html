@@ -10,7 +10,7 @@
 <meta property="og:description" content="2027년 3월 21일 일요일 오후 2시 30분, 스타시티아트홀" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet" />
 <style>
 :root{
@@ -298,6 +298,11 @@ html[data-seal="red"]{--wax:#b72838;--wax-amb:#84202b;--wax-hi:#ffd8d2;--wax-sh:
 /* ══ 인트로 공통 ══ */
 #intro{pointer-events:auto;overflow:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
 #intro.gone{opacity:0;visibility:hidden}
+/* 편지가 열린 뒤 전체 화면 사진 + 필기체 → 탭하거나 잠시 뒤 본문 */
+#splash{position:fixed;inset:0;z-index:49;max-width:440px;margin:0 auto;background:#ddd url(/assets/splash.jpg) 62% 30%/cover;display:flex;align-items:flex-end;justify-content:center;transition:opacity 1s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash p{margin:0 0 21svh;font-family:'Mrs Saint Delafield',cursive;font-size:74px;line-height:.95;color:#ee8fb3;text-align:center;transform:rotate(-6deg);text-shadow:0 1px 10px rgba(120,40,70,.28);clip-path:inset(-20% 100% -20% -10%)}
+#splash.on p{clip-path:inset(-20% -10% -20% -10%);transition:clip-path 2.2s cubic-bezier(.5,0,.3,1) .3s}
 .env>*{position:absolute;inset:0}
 .env svg{display:block;width:100%;height:100%;overflow:visible}
 .pp{fill:url(#gPaper)}.pp2{fill:url(#gPaper2)}
@@ -614,6 +619,7 @@ body{font-family:var(--myeong);font-weight:400;letter-spacing:-.015em;line-heigh
 var v=(q.get("v")||localStorage.getItem("wed-v")||"a").toLowerCase(),bg=q.get("bg")||localStorage.getItem("wed-bg2")||"white";
 d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")||localStorage.getItem("wed-seal")||"white";})();</script>
 
+<div id="splash"><p>We’re getting<br>Married!</p></div>
 <div id="intro">
   <div class="env-stage">
     <p class="env-pre ab-a">Together with their families</p>
@@ -929,6 +935,17 @@ const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add
 // 인트로 — 시안별로 다르게 열린다
 const V = document.documentElement.dataset.v;
 let opened = false;
+// 전체 화면 사진: 글씨가 써진 뒤 3.8초 있다가(또는 탭하면 바로) 사라지고 본문이 나온다
+function splash(then) {
+  const s = $("#splash"); s.classList.add("on");
+  const done = () => { if (s._d) return; s._d = 1; s.classList.add("out"); then(); setTimeout(() => s.remove(), 1100); };
+  s.onclick = done; setTimeout(done, 3800);
+}
+function reveal() {
+  document.body.classList.remove("locked");
+  setTimeout(() => { document.body.classList.add("opened"); FX.burst(innerWidth / 2, innerHeight * .4, 28); }, 400);
+  setTimeout(() => { FX.petals(true); $("#ctrl").hidden = false; }, 900);
+}
 function openEnvelope(byTap) {
   if (opened) return; opened = true;
   if (byTap) music.play();                            // 탭이면 바로 재생
@@ -937,21 +954,17 @@ function openEnvelope(byTap) {
   env.classList.add("open");                          // 덮개가 3D로 넘어감
   at(560, () => env.classList.add("flipped"));        // 중간에 안감 면으로 바뀜
   if (V === "b") {                                     // B: 봉투 몸통이 아래로 내려가며 본문이 드러남
-    at(900, () => { env.classList.add("drop"); document.body.classList.remove("locked"); });
-    at(1500, () => { document.body.classList.add("opened"); FX.burst(innerWidth / 2, innerHeight * .4, 28); });
-    at(2000, () => { FX.petals(true); $("#ctrl").hidden = false; });
+    at(900, () => { env.classList.add("drop"); splash(reveal); });
     at(2700, () => $("#intro").remove());
   } else {                                             // A: 카드가 올라온 뒤 화면 전환
     at(900, () => env.classList.add("card-up"));
-    at(1900, () => { $("#intro").classList.add("gone"); document.body.classList.remove("locked"); });
-    at(2300, () => { document.body.classList.add("opened"); FX.burst(innerWidth / 2, innerHeight * .4, 28); });
-    at(2800, () => { FX.petals(true); $("#ctrl").hidden = false; });
+    at(1900, () => { $("#intro").classList.add("gone"); splash(reveal); });
     at(3200, () => $("#intro").remove());
   }
 }
 if (V === "c") {                                       // C: 봉투 없이 바로 표지
-  opened = true; $("#intro").remove(); document.body.classList.remove("locked");
-  setTimeout(() => { document.body.classList.add("opened"); FX.petals(true); $("#ctrl").hidden = false; toast("배경음악이 준비되었습니다 · 화면을 터치해 주세요"); }, 300);
+  opened = true; $("#intro").remove();
+  splash(() => { reveal(); toast("배경음악이 준비되었습니다 · 화면을 터치해 주세요"); });
 } else { $("#seal").addEventListener("click", () => openEnvelope(true)); setTimeout(() => openEnvelope(false), 1500); }
 
 // 시안 전환 바
