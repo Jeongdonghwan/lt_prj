@@ -315,7 +315,7 @@ html[data-v="c"] #doors{display:block}
 #doors.open i:last-of-type{transform:rotateY(-102deg)}
 /* 편지가 열린 뒤 전체 화면 사진 + 필기체 → 탭하거나 잠시 뒤 본문 */
 #splash{position:fixed;inset:0;z-index:49;max-width:440px;margin:0 auto;background:#f4f1ec;display:flex;align-items:flex-end;justify-content:center;transition:opacity 1s ease}
-#splash::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:2/3;background:url(/assets/splash.jpg) center/cover;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+#splash::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:2/3;background:url(/assets/splash.jpg?2) center/cover;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
 #splash.out{opacity:0;pointer-events:none}
 #splash p{position:relative;margin:0 0 12svh;font-family:'Mrs Saint Delafield',cursive;font-size:74px;line-height:.95;color:#d24f86;-webkit-text-stroke:.8px #d24f86;text-align:center;transform:rotate(-6deg);text-shadow:0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.8);clip-path:inset(-20% 100% -20% -10%)}
 #splash.on p{clip-path:inset(-20% -10% -20% -10%);transition:clip-path 2.2s cubic-bezier(.5,0,.3,1) .3s}
