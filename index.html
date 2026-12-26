@@ -395,9 +395,6 @@ section{padding:76px 30px}
 .c-tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--sub);line-height:1.6}
 .cover .ph{width:100%;aspect-ratio:3/4;margin:34px 0 34px;outline:0}
 .c-when{font-size:15px;line-height:1.9}
-.c-scroll{margin-top:34px;font-family:var(--serif);font-size:10px;letter-spacing:.4em;color:var(--mute)}
-.c-scroll::after{content:"";display:block;width:1px;height:34px;background:var(--mute);margin:10px auto 0;animation:scrollcue 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes scrollcue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 .cover .c-only{padding-left:30px;padding-right:30px}
 .quote{background:var(--tint);padding:64px 30px}
 .quote p{font-size:15px;line-height:2.1}
@@ -476,7 +473,6 @@ html[data-v="b"] .env-names{font-size:18.5px;color:#262220}
 .c-en{font-size:17px;font-weight:600}
 .c-tag{font-size:15px;font-weight:500}
 .c-when{font-weight:600;font-size:16px}
-.c-scroll{font-weight:700;color:var(--sub)}
 
 /* ══ 참석 여부 창 ══ */
 .rv-dlg{width:min(90vw,390px);padding:38px 26px 26px;text-align:center;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
@@ -595,7 +591,6 @@ body{font-family:var(--myeong);font-weight:400;letter-spacing:-.015em;line-heigh
 .c-head{font-weight:700;letter-spacing:-.02em}
 .c-en{font-family:var(--myeong);font-style:normal;font-size:14px;font-weight:500;letter-spacing:.04em}
 .c-when,.wd-when,.greet p,.quote p,.ending p{font-weight:400}
-.c-scroll{font-family:var(--myeong);letter-spacing:.3em}
 .quote small,.ending small{font-family:var(--myeong);font-style:normal}
 .month,.cal,.count b,.count small,.count i,.cover-dd,.tl time{font-family:var(--myeong)}
 .month{font-weight:600;font-size:22px;letter-spacing:.06em}
@@ -745,7 +740,6 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
     <div class="c-only c-when">2027년 3월 21일 일요일 오후 2시 30분<br>스타시티아트홀</div>
     <div class="when rv ab-only">Starcity Art Hall<br>2027. 3. 21. Sun 2:30 PM</div>
     <div class="cover-dd" id="coverDd"></div>
-    <div class="c-only c-scroll">SCROLL</div>
   </section>
 
   <section class="greet">
