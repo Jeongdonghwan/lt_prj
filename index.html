@@ -86,6 +86,12 @@ dialog h3{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing
 .book .ph::after{font-size:10px}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(15,15,15,.94);display:none;place-items:center}
 .lb.show{display:grid}
+.gal{position:fixed;inset:0;z-index:59;max-width:440px;margin:0 auto;background:var(--bg);display:none;overflow-y:auto;overscroll-behavior:contain;padding:56px 10px 40px}
+.gal.show{display:block}
+.gal .x{position:fixed;top:10px;right:max(14px,calc(50vw - 206px));font-size:30px;color:var(--ink);z-index:1}
+.gal-g{columns:2;column-gap:6px}
+.gal-g button{display:block;width:100%;margin-bottom:6px;break-inside:avoid}
+.gal-g img{display:block;width:100%;height:auto}
 .lb .ph{width:84vw;max-width:400px;aspect-ratio:3/4}
 .lb .x{position:absolute;top:14px;right:18px;color:#fff;font-size:30px}
 
@@ -834,6 +840,7 @@ if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.te
   <section class="sec-book">
     <div class="ttl rv" data-ko="갤러리">Photo Book</div>
     <div class="flow rv" id="flow"></div>
+    <p class="rv" style="text-align:center;margin:26px 0 0"><button class="btn" id="galAll">전체보기</button></p>
   </section>
 
   <section class="loc" style="padding-top:20px">
@@ -964,6 +971,7 @@ if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.te
   </form>
 </dialog>
 
+<div class="gal" id="gal"><button class="x" aria-label="닫기">×</button><div class="gal-g"></div></div>
 <div class="lb" id="lb"><button class="x" aria-label="닫기">×</button><div class="ph"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -1184,13 +1192,21 @@ const GALLERY = [["01.jpg","2336/3536"],["02.jpg","2336/3504"],["03.jpg","3504/2
   for (let i = 0; i < n; i++) rows[i % 2].push(cell(i));
   $("#flow").innerHTML = rows.map((r, k) => `<div class="flow-row${k ? " r" : ""}">${r.join("")}${r.join("").replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div>`).join("");
 }
-$("#flow").addEventListener("click", (e) => {
+const openLb = (e) => {
   const b = e.target.closest("button"); if (!b) return;
   const i = +b.dataset.n, ph = $("#lb .ph");
   ph.style.background = GALLERY[i] ? `url(/assets/gallery/${GALLERY[i][0]}) center/contain no-repeat` : "";
   ph.dataset.l = GALLERY[i] ? "" : String(i + 1).padStart(2, "0");
   $("#lb").classList.add("show");
+};
+$("#flow").addEventListener("click", openLb);
+$(".gal-g").addEventListener("click", openLb);
+$("#galAll").addEventListener("click", () => {
+  const g = $(".gal-g");
+  if (!g.innerHTML) g.innerHTML = GALLERY.map((x, i) => `<button data-n="${i}"><img src="/assets/gallery/t/${x[0]}" style="aspect-ratio:${x[1]}" alt="" loading="lazy"></button>`).join("");
+  $("#gal").classList.add("show");
 });
+$("#gal .x").addEventListener("click", () => $("#gal").classList.remove("show"));
 $("#lb").addEventListener("click", () => $("#lb").classList.remove("show"));
 
 
