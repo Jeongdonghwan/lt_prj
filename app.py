@@ -268,6 +268,14 @@ def admin_snap_del(i):
     return jsonify(ok=True)
 
 
+@app.post("/api/admin/rsvp/<int:i>/delete")
+def admin_rsvp_del(i):
+    need_admin()
+    with db() as c:
+        c.execute("delete from rsvp where id=?", (i,))
+    return jsonify(ok=True)
+
+
 @app.get("/api/admin/snaps.zip")
 def admin_zip():
     need_admin()

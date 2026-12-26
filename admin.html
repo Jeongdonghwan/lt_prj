@@ -77,7 +77,7 @@ function draw() {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
   const p = $("#panel");
   if (tab === "rsvp") p.innerHTML = `<div class="bar"><a class="btn" href="/api/admin/rsvp.csv">엑셀(CSV) 받기</a></div>` + (D.rsvp.length ?
-    `<table><tr><th>구분</th><th>참석</th><th>성함</th><th>동행인</th><th>시각</th></tr>${D.rsvp.map((r) => `<tr><td>${esc(r.side)}</td><td>${esc(r.go)}</td><td>${esc(r.name)}</td><td>${esc(r.n)}</td><td>${esc(r.at)}</td></tr>`).join("")}</table>` : `<div class="empty">아직 응답이 없습니다</div>`);
+    `<table><tr><th>구분</th><th>참석</th><th>성함</th><th>동행인</th><th>시각</th><th></th></tr>${D.rsvp.map((r) => `<tr><td>${esc(r.side)}</td><td>${esc(r.go)}</td><td>${esc(r.name)}</td><td>${esc(r.n)}</td><td>${esc(r.at)}</td><td><button data-rsvp="${r.id}">삭제</button></td></tr>`).join("")}</table>` : `<div class="empty">아직 응답이 없습니다</div>`);
   if (tab === "guestbook") p.innerHTML = D.guestbook.length ?
     `<table><tr><th>이름</th><th>메시지</th><th>시각</th><th></th></tr>${D.guestbook.map((g) => `<tr><td>${esc(g.name)}</td><td class="msg">${esc(g.msg)}</td><td>${esc(g.at)}</td><td><button data-gb="${g.id}">삭제</button></td></tr>`).join("")}</table>` : `<div class="empty">아직 방명록이 없습니다</div>`;
   if (tab === "snaps") p.innerHTML = `<div class="bar"><a class="btn" href="/api/admin/snaps.zip">전체 내려받기(zip)</a></div>` + (D.snaps.length ?
@@ -87,7 +87,8 @@ function draw() {
 }
 $("#tabs").onclick = (e) => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
 $("#panel").onclick = async (e) => {
-  const { gb, snap } = e.target.dataset;
+  const { gb, snap, rsvp } = e.target.dataset;
+  if (rsvp && confirm("이 참석 응답을 삭제할까요?")) { await api(`/api/admin/rsvp/${rsvp}/delete`, {}); load(); }
   if (gb && confirm("이 방명록을 삭제할까요?")) { await api(`/api/guestbook/${gb}/delete`, {}); load(); }
   if (snap && confirm("이 사진을 삭제할까요? 되돌릴 수 없습니다.")) { await api(`/api/admin/snap/${snap}/delete`, {}); load(); }
 };
