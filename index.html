@@ -1342,8 +1342,22 @@ document.addEventListener("click", (e) => {
   copyText(b.dataset.copy).then(() => toast(b.closest(".acc") ? "계좌번호가 복사되었습니다" : "주소가 복사되었습니다"), () => toast("복사하지 못했습니다. 길게 눌러 복사해 주세요"));
 });
 $("#copyLink").addEventListener("click", () => copyText(location.href.split("?")[0]).then(() => toast("링크가 복사되었습니다"), () => toast("복사하지 못했습니다")));
-// ponytail: 카카오 앱 키 받으면 Kakao.Share.sendDefault(버튼 2개 템플릿)로 교체
-$("#kakao").addEventListener("click", () => navigator.share ? navigator.share({ title: document.title, url: location.href }) : toast("카카오 앱 키 연결 후 동작합니다"));
+// 카카오톡 공유: 사진 + 제목 + 버튼 2개 카드. 키가 비어 있으면 휴대폰 기본 공유창으로 대신한다
+// 카카오 개발자 콘솔에서 앱을 만들고 JavaScript 키를 넣는다. 콘솔의 사이트 도메인에 이 청첩장 주소와 https://map.kakao.com 을 등록해야 버튼이 열린다
+const KAKAO_KEY = "";
+$("#kakao").addEventListener("click", async () => {
+  const url = location.origin + "/";
+  if (!KAKAO_KEY) return navigator.share ? navigator.share({ title: document.title, url }) : toast("카카오 앱 키 연결 후 동작합니다");
+  if (!window.Kakao) await new Promise((ok) => { const t = document.createElement("script"); t.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"; t.onload = t.onerror = ok; document.head.append(t); });
+  if (!window.Kakao) return toast("카카오톡을 불러오지 못했습니다. 링크 복사를 이용해 주세요");
+  if (!Kakao.isInitialized()) Kakao.init(KAKAO_KEY);
+  const link = { mobileWebUrl: url, webUrl: url }, map = "https://map.kakao.com/link/search/" + encodeURIComponent("스타시티아트홀");
+  Kakao.Share.sendDefault({
+    objectType: "feed",
+    content: { title: "동환 ♥ 주민 저희 결혼합니다.", description: "2027년 3월 21일 일요일 오후 2시 30분\n스타시티아트홀", imageUrl: location.origin + "/assets/share.jpg", imageWidth: 900, imageHeight: 1201, link },
+    buttons: [{ title: "청첩장 보기", link }, { title: "위치 보기", link: { mobileWebUrl: map, webUrl: map } }],
+  });
+});
 
 // 스크롤 등장
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
