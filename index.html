@@ -345,7 +345,7 @@ html[data-i="g"] #splash::before{opacity:0;animation:gIn 2.2s ease 2.9s forwards
 #splash{position:fixed;inset:0;z-index:49;max-width:440px;margin:0 auto;background:#f4f1ec;display:flex;align-items:flex-end;justify-content:center;transition:opacity 1s ease}
 #splash::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:2/3;background:url(/assets/splash.jpg?2) center/cover;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
 #splash.out{opacity:0;pointer-events:none}
-#splash p{position:relative;margin:0 0 12svh;font-family:'Mrs Saint Delafield',cursive;font-size:74px;line-height:.95;color:#d24f86;-webkit-text-stroke:.8px #d24f86;text-align:center;transform:rotate(-6deg);text-shadow:0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.8);clip-path:inset(-20% 100% -20% -10%);opacity:0}
+#splash p{position:relative;margin:0 0 12svh;font-family:'Mrs Saint Delafield',cursive;font-size:74px;line-height:.95;color:#d24f86;-webkit-text-stroke:.8px #d24f86;text-align:center;transform:rotate(-6deg);clip-path:inset(-20% 100% -20% -10%);opacity:0}
 #splash.on p{opacity:1;clip-path:inset(-20% -10% -20% -10%);transition:clip-path 2.2s cubic-bezier(.5,0,.3,1) .3s,opacity .2s .3s}
 .env>*{position:absolute;inset:0}
 .env svg{display:block;width:100%;height:100%;overflow:visible}
@@ -756,11 +756,11 @@ if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.te
         <circle cx="80" cy="80" r="50" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="2"/>
         <circle cx="80" cy="80" r="45" fill="none" stroke="#000" stroke-opacity=".26" stroke-width=".9"/>
         <g fill="#000" text-anchor="middle">
-          <path d="M62 59.5 H98" stroke="#000" stroke-opacity=".38" stroke-width="1.2"/>
-          <path d="M80 50.5c-2.4-2.9-5.8-1.1-4.7 1.6.8 1.9 2.9 3.3 4.7 4.9 1.8-1.6 3.9-3 4.7-4.9 1.1-2.7-2.3-4.5-4.7-1.6Z" fill-opacity=".5"/>
-          <text class="w-a" x="80" y="88" font-family="Cormorant Garamond, 'Times New Roman', serif" font-size="25.5" font-weight="700" fill-opacity=".64" letter-spacing="1.5">D &amp; J</text>
+          <path class="w-b" d="M62 59.5 H98" stroke="#000" stroke-opacity=".38" stroke-width="1.2"/>
+          <path class="w-b" d="M80 50.5c-2.4-2.9-5.8-1.1-4.7 1.6.8 1.9 2.9 3.3 4.7 4.9 1.8-1.6 3.9-3 4.7-4.9 1.1-2.7-2.3-4.5-4.7-1.6Z" fill-opacity=".5"/>
+          <path class="w-a" transform="translate(80 81) scale(2.6) translate(-80 -53.4)" d="M80 50.5c-2.4-2.9-5.8-1.1-4.7 1.6.8 1.9 2.9 3.3 4.7 4.9 1.8-1.6 3.9-3 4.7-4.9 1.1-2.7-2.3-4.5-4.7-1.6Z" fill-opacity=".5"/>
           <text class="w-b" x="80" y="89" font-family="Cormorant Garamond, 'Times New Roman', serif" font-size="25.5" font-weight="700" fill-opacity=".64" letter-spacing=".4" style="font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1">27.03.21</text>
-          <path d="M62 98.5 H98" stroke="#000" stroke-opacity=".38" stroke-width="1.2"/>
+          <path class="w-b" d="M62 98.5 H98" stroke="#000" stroke-opacity=".38" stroke-width="1.2"/>
           <text class="w-b" x="80" y="113" font-family="Cormorant Garamond, 'Times New Roman', serif" font-size="12.5" font-weight="700" fill-opacity=".5" letter-spacing="2.2">D &amp; J</text>
         </g>
       </g>
