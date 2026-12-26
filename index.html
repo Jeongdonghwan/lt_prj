@@ -248,11 +248,7 @@ body.locked main{transform:scale(1.05);filter:blur(6px);opacity:.4}
 /* ── 표지 등장 연출 ── */
 .cover .names,.cover .when{opacity:0;transform:translateY(16px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .cover .names{transition-delay:1.2s}.cover .when{transition-delay:2.1s}
-.cover .ph{opacity:0;clip-path:inset(0 0 100% 0);transition:clip-path 1.6s cubic-bezier(.7,0,.2,1) 1.6s,opacity .1s 1.6s}
-.cover .ph::before{content:"";position:absolute;inset:0;background:inherit;animation:kb 14s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.12)}}
 body.opened .cover .names,body.opened .cover .when{opacity:1;transform:none}
-body.opened .cover .ph{opacity:1;clip-path:inset(-12px)}
 .names i{animation:shine 3s ease-in-out infinite}
 @keyframes shine{50%{color:#d7bf98;text-shadow:0 0 12px rgba(215,191,152,.6)}}
 /* 제목 자간이 좁혀지며 등장, 사진은 커튼처럼 */
@@ -398,6 +394,7 @@ section{padding:76px 30px}
 .cover .c-only{padding-left:30px;padding-right:30px}
 .quote{background:var(--tint);padding:64px 30px}
 .quote p{font-size:15px;line-height:2.1}
+.q-ph{display:block;width:100%;height:auto;margin:0 0 40px}
 .quote small{display:block;margin-top:16px;font-family:var(--serif);font-style:italic;color:var(--cacc,var(--sub));font-size:13px}
 .wd{background:var(--tint)}
 .month{color:var(--cacc)}
@@ -736,7 +733,7 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
     <div class="c-only c-head">정동환<span class="hrt">♥</span>방주민 결혼합니다.</div>
     <div class="c-only c-en">- Sun, Mar 21st, 2027 -</div>
     <div class="names rv ab-only">Jung Dong Hwan<i>&amp;</i>Bang Ju Min</div>
-    <div class="ph rv" style="background:url(/assets/main.jpg) 50% 62%/cover"></div>
+    <div class="ph" style="background:url(/assets/main.jpg) 50% 18%/cover"></div>
     <div class="c-only c-when">2027년 3월 21일 일요일 오후 2시 30분<br>스타시티아트홀</div>
     <div class="when rv ab-only">Starcity Art Hall<br>2027. 3. 21. Sun 2:30 PM</div>
     <div class="cover-dd" id="coverDd"></div>
@@ -749,6 +746,7 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
   </section>
 
   <section class="quote">
+    <img class="q-ph" src="/assets/quote.jpg" alt="동환과 주민" loading="lazy" width="2336" height="3504">
     <p class="rv">함께 걷는 길이라면<br>어디든 좋은 날입니다.</p>
     <small class="rv">— 동환 &amp; 주민</small>
   </section>
