@@ -299,9 +299,10 @@ html[data-seal="red"]{--wax:#b72838;--wax-amb:#84202b;--wax-hi:#ffd8d2;--wax-sh:
 #intro{pointer-events:auto;overflow:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
 #intro.gone{opacity:0;visibility:hidden}
 /* 편지가 열린 뒤 전체 화면 사진 + 필기체 → 탭하거나 잠시 뒤 본문 */
-#splash{position:fixed;inset:0;z-index:49;max-width:440px;margin:0 auto;background:#ddd url(/assets/splash.jpg) 62% 30%/cover;display:flex;align-items:flex-end;justify-content:center;transition:opacity 1s ease}
+#splash{position:fixed;inset:0;z-index:49;max-width:440px;margin:0 auto;background:#f4f1ec;display:flex;align-items:flex-end;justify-content:center;transition:opacity 1s ease}
+#splash::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:2/3;background:url(/assets/splash.jpg) center/cover;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
 #splash.out{opacity:0;pointer-events:none}
-#splash p{margin:0 0 21svh;font-family:'Mrs Saint Delafield',cursive;font-size:74px;line-height:.95;color:#ee8fb3;text-align:center;transform:rotate(-6deg);text-shadow:0 1px 10px rgba(120,40,70,.28);clip-path:inset(-20% 100% -20% -10%)}
+#splash p{position:relative;margin:0 0 12svh;font-family:'Mrs Saint Delafield',cursive;font-size:74px;line-height:.95;color:#d24f86;-webkit-text-stroke:.8px #d24f86;text-align:center;transform:rotate(-6deg);text-shadow:0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.8);clip-path:inset(-20% 100% -20% -10%)}
 #splash.on p{clip-path:inset(-20% -10% -20% -10%);transition:clip-path 2.2s cubic-bezier(.5,0,.3,1) .3s}
 .env>*{position:absolute;inset:0}
 .env svg{display:block;width:100%;height:100%;overflow:visible}
@@ -567,8 +568,9 @@ dialog{background:#fff}
 .family .btn{margin-top:26px!important}
 
 /* 여백: 구간 사이가 너무 벌어진 곳 */
-section{padding:66px 30px}
-.ttl{margin-bottom:34px}
+section{padding:40px 30px}
+.ttl{margin-bottom:26px}
+.quote{padding:40px 30px}
 .gb{min-height:0}
 .gb article{min-height:132px;font-family:var(--myeong)}
 .pager:empty{display:none}
@@ -837,7 +839,7 @@ d.dataset.v=/^[abc]$/.test(v)?v:"a";d.dataset.bg=bg;d.dataset.seal=q.get("seal")
     <div class="ttl rv" data-ko="마음 전하실 곳">Wedding Gift</div>
     <details class="rv"><summary>신랑측 계좌번호</summary>
       <div class="row"><div>신랑 <b>정동환</b><small>신한은행 110-386-146473</small></div><button data-copy="신한은행 110-386-146473">계좌 복사</button></div>
-      <div class="row"><div>신랑 어머니 <b>조숙자</b><small>781602-00-003957</small></div><button data-copy="781602-00-003957">계좌 복사</button></div>
+      <div class="row"><div>신랑 어머니 <b>조숙자</b><small>국민은행 781602-00-003957</small></div><button data-copy="국민은행 781602-00-003957">계좌 복사</button></div>
     </details>
     <details class="rv"><summary>신부측 계좌번호</summary>
       <div class="row"><div>신부 <b>방주민</b><small>우리은행 1002-450-640583</small></div><button data-copy="우리은행 1002-450-640583">계좌 복사</button></div>
