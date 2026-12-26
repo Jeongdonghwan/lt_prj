@@ -791,7 +791,7 @@ if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.te
   <button class="sw" data-bg="blush" style="background:#f1d6d2" aria-label="블러쉬"></button><hr>
   <button class="sw" data-seal="white" style="background:#f6f4f0;border-radius:50%" aria-label="흰 도장"></button>
   <button class="sw" data-seal="red" style="background:#a3202e;border-radius:50%" aria-label="버건디 도장"></button><hr>
-  <button data-bgm="0" aria-label="음악 1">♪1</button><button data-bgm="1" aria-label="음악 2">♪2</button><button data-bgm="2" aria-label="음악 3">♪3</button><button data-bgm="3" aria-label="음악 4">♪4</button><button data-bgm="4" aria-label="음악 5">♪5</button><button data-bgm="5" aria-label="음악 6">♪6</button><button data-bgm="6" aria-label="음악 7">♪7</button><button data-bgm="7" aria-label="음악 8">♪8</button><button data-bgm="8" aria-label="음악 9">♪9</button><button data-bgm="9" aria-label="음악 10">♪10</button><button data-bgm="10" aria-label="음악 11">♪11</button><button data-bgm="11" aria-label="음악 12">♪12</button><button data-bgm="12" aria-label="음악 13">♪13</button><button data-bgm="13" aria-label="음악 14">♪14</button><button data-bgm="14" aria-label="음악 15">♪15</button><button data-bgm="15" aria-label="음악 16">♪16</button><button data-bgm="16" aria-label="음악 17">♪17</button><button data-bgm="17" aria-label="음악 18">♪18</button><button data-bgm="18" aria-label="음악 19">♪19</button><button data-bgm="19" aria-label="음악 20">♪20</button><button data-bgm="20" aria-label="음악 21">♪21</button><button data-bgm="21" aria-label="음악 22">♪22</button><button data-bgm="22" aria-label="음악 23">♪23</button>
+  <button data-bgm="0" aria-label="음악 1">♪1</button><button data-bgm="1" aria-label="음악 2">♪2</button><button data-bgm="2" aria-label="음악 3">♪3</button><button data-bgm="3" aria-label="음악 4">♪4</button><button data-bgm="4" aria-label="음악 5">♪5</button><button data-bgm="5" aria-label="음악 6">♪6</button><button data-bgm="6" aria-label="음악 7">♪7</button><button data-bgm="7" aria-label="음악 8">♪8</button><button data-bgm="8" aria-label="음악 9">♪9</button><button data-bgm="9" aria-label="음악 10">♪10</button><button data-bgm="10" aria-label="음악 11">♪11</button><button data-bgm="11" aria-label="음악 12">♪12</button><button data-bgm="12" aria-label="음악 13">♪13</button><button data-bgm="13" aria-label="음악 14">♪14</button><button data-bgm="14" aria-label="음악 15">♪15</button><button data-bgm="15" aria-label="음악 16">♪16</button><button data-bgm="16" aria-label="음악 17">♪17</button><button data-bgm="17" aria-label="음악 18">♪18</button><button data-bgm="18" aria-label="음악 19">♪19</button><button data-bgm="19" aria-label="음악 20">♪20</button><button data-bgm="20" aria-label="음악 21">♪21</button><button data-bgm="21" aria-label="음악 22">♪22</button><button data-bgm="22" aria-label="음악 23">♪23</button><button data-bgm="23" aria-label="음악 24">♪24</button><button data-bgm="24" aria-label="음악 25">♪25</button><button data-bgm="25" aria-label="음악 26">♪26</button><button data-bgm="26" aria-label="음악 27">♪27</button><button data-bgm="27" aria-label="음악 28">♪28</button><button data-bgm="28" aria-label="음악 29">♪29</button><button data-bgm="29" aria-label="음악 30">♪30</button><button data-bgm="30" aria-label="음악 31">♪31</button>
 </nav>
 
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -1148,6 +1148,15 @@ const TRACKS = [
   ["/assets/bgm21.mp3", "화창한 날 (Somewhere Sunny)"],
   ["/assets/bgm22.mp3", "경쾌한 밴드 (Wallpaper)"],
   ["/assets/bgm23.mp3", "꿈결 같은 회상 (Dreamy Flashback)"],
+  // ── 잔잔하고 밝은 ── Kevin MacLeod, CC BY 4.0
+  ["/assets/bgm24.mp3", "진심을 담아 · 피아노 (Sincerely)"],
+  ["/assets/bgm25.mp3", "깃털 왈츠 · 피아노 (Feather Waltz)"],
+  ["/assets/bgm26.mp3", "고요한 피아노 (At Rest)"],
+  ["/assets/bgm27.mp3", "다시 피어나는 (Reawakening)"],
+  ["/assets/bgm28.mp3", "설레는 시작 (Inspired)"],
+  ["/assets/bgm29.mp3", "캐논 변주 (Canon in D Major)"],
+  ["/assets/bgm30.mp3", "맑은 물결 (Clear Waters)"],
+  ["/assets/bgm31.mp3", "가벼운 발걸음 (Easy Lemon)"],
 ];
 let track = Math.max(0, Math.min(TRACKS.length - 1, +(localStorage.getItem("wed-bgm") || 0)));   // 0부터 센다. 주소의 ?bgm=2 는 1부터
 if (new URLSearchParams(location.search).get("bgm")) track = Math.max(0, Math.min(TRACKS.length - 1, +new URLSearchParams(location.search).get("bgm") - 1));
