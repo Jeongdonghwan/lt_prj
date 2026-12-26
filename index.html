@@ -850,7 +850,7 @@ if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.te
     <div class="way rv">
       <h4>지하철</h4><p>2호선 건대입구역 2번 출구<br>7호선 건대입구역 3번 출구 앞 건물</p>
       <h4>버스</h4><p>건대입구역 · 건대입구역사거리 하차<br>간선 240, 721 · 지선 2016, 2222, 3217, 3220, 4212<br>직행 102, 3500 · 공항 6013</p>
-      <h4>주차</h4><p>건물 내 B1~B5 주차장 2시간 무료<br>건국대학교병원 주차장 1시간 30분 무료</p>
+      <h4>주차</h4><p>건물 내 B1~B5 주차장 2시간 무료<br>건국대학교병원 주차장 2시간 무료</p>
     </div>
   </section>
 
@@ -1173,11 +1173,12 @@ function pager(el, pages, cur, go) {
 }
 
 // 갤러리: 두 줄이 서로 반대로 가로로 흐른다. 사진은 assets/gallery/ 에 넣고 이름을 GALLERY 에 적는다 (비어 있으면 자리표시 12칸)
-const GALLERY = [];
+// [파일 이름, 가로/세로] — 흐르는 줄은 t/ 의 작은 사진, 눌러서 크게 볼 때는 원본
+const GALLERY = [["01.jpg","2336/3536"],["02.jpg","2336/3504"],["03.jpg","3504/2336"],["04.jpg","3120/2080"],["05.jpg","2336/3504"],["06.jpg","2336/3504"],["07.jpg","3337/2224"],["08.jpg","2336/3504"],["09.jpg","2336/3504"],["10.jpg","3330/2219"],["11.jpg","3504/2336"],["12.jpg","2336/3504"],["13.jpg","2193/3290"],["14.jpg","1485/2227"],["15.jpg","3504/2336"],["16.jpg","2080/3120"],["17.jpg","2336/3504"],["18.jpg","2080/3120"],["19.jpg","2336/3504"]];
 {
   const n = GALLERY.length || 12, R = ["3/4", "4/5", "3/4", "4/3"];
   const cell = (i) => GALLERY[i]
-    ? `<button data-n="${i}"><img src="/assets/gallery/${GALLERY[i]}" alt="" loading="lazy"></button>`
+    ? `<button data-n="${i}"><img src="/assets/gallery/t/${GALLERY[i][0]}" style="--r:${GALLERY[i][1]}" alt="" loading="lazy"></button>`
     : `<button data-n="${i}"><div class="ph" style="--r:${R[i % 4]}" data-l="${String(i + 1).padStart(2, "0")}"></div></button>`;
   const rows = [[], []];
   for (let i = 0; i < n; i++) rows[i % 2].push(cell(i));
@@ -1186,7 +1187,7 @@ const GALLERY = [];
 $("#flow").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   const i = +b.dataset.n, ph = $("#lb .ph");
-  ph.style.background = GALLERY[i] ? `url(/assets/gallery/${GALLERY[i]}) center/contain no-repeat` : "";
+  ph.style.background = GALLERY[i] ? `url(/assets/gallery/${GALLERY[i][0]}) center/contain no-repeat` : "";
   ph.dataset.l = GALLERY[i] ? "" : String(i + 1).padStart(2, "0");
   $("#lb").classList.add("show");
 });
