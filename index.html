@@ -380,8 +380,6 @@ html[data-v="a"] .env-back{z-index:0;background:repeating-linear-gradient(135deg
 html[data-v="a"] .env.flipped .env-flap{z-index:0}
 .env-card{z-index:1;inset:6% 7% 5%!important;background:#fffefb;display:flex;flex-direction:column;align-items:center;justify-content:center;
   box-shadow:0 1px 3px rgba(80,60,40,.1);transition:transform 1.3s cubic-bezier(.3,.75,.2,1)}
-.env-card::before{content:"";position:absolute;inset:8px;border:1px solid #e9e2d6}
-.env-card::after{content:"";position:absolute;inset:11px;border:1px solid #f3eee6}
 .env-card small{font-family:var(--serif);font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#a39a8e}
 .env-card b{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.08em;line-height:1.25;color:#36322e;margin:10px 0;display:flex;flex-direction:column}
 .env-card b i{font-size:15px;color:#a39a8e}
@@ -426,7 +424,7 @@ html[data-v="b"] .env-date{bottom:9.5svh;font-size:13px}
 html[data-v="c"] #intro{display:none}
 main{display:flex;flex-direction:column}
 main>*{order:50}
-.cover{order:1}.greet{order:2}.quote{order:3}.family{order:5}.wd{order:6}
+.cover{order:1}.greet{order:2}.quote{order:3}.family{order:2}.wd{order:6}
 .sec-rsvp{order:7}.sec-book{order:8}
 .sec-snap{order:10}.loc{order:11}.acc{order:12}.sec-gb{order:13}
 html{--cacc:#262422}
@@ -608,7 +606,8 @@ dialog{background:#fff}
 /* 예식 안내 */
 .wd-when{font-size:15.5px;font-weight:500;line-height:1.9;margin-bottom:34px}
 .month{font-size:26px;letter-spacing:.14em;margin-bottom:20px;color:var(--ink)}
-.family{padding-bottom:64px}
+.family{padding-top:0;padding-bottom:64px}
+.w-a{display:var(--wa,none)}.w-b{display:var(--wb,inline)}html[data-v="a"]{--wa:inline;--wb:none}
 .mum{width:14px;height:23px;vertical-align:-6px;margin-right:6px;color:#6f6a62}
 .family .btn{margin-top:26px!important}
 
@@ -759,9 +758,10 @@ if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.te
         <g fill="#000" text-anchor="middle">
           <path d="M62 59.5 H98" stroke="#000" stroke-opacity=".38" stroke-width="1.2"/>
           <path d="M80 50.5c-2.4-2.9-5.8-1.1-4.7 1.6.8 1.9 2.9 3.3 4.7 4.9 1.8-1.6 3.9-3 4.7-4.9 1.1-2.7-2.3-4.5-4.7-1.6Z" fill-opacity=".5"/>
-          <text x="80" y="89" font-family="Cormorant Garamond, 'Times New Roman', serif" font-size="25.5" font-weight="700" fill-opacity=".64" letter-spacing=".4" style="font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1">27.03.21</text>
+          <text class="w-a" x="80" y="88" font-family="Cormorant Garamond, 'Times New Roman', serif" font-size="25.5" font-weight="700" fill-opacity=".64" letter-spacing="1.5">D &amp; J</text>
+          <text class="w-b" x="80" y="89" font-family="Cormorant Garamond, 'Times New Roman', serif" font-size="25.5" font-weight="700" fill-opacity=".64" letter-spacing=".4" style="font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1">27.03.21</text>
           <path d="M62 98.5 H98" stroke="#000" stroke-opacity=".38" stroke-width="1.2"/>
-          <text x="80" y="113" font-family="Cormorant Garamond, 'Times New Roman', serif" font-size="12.5" font-weight="700" fill-opacity=".5" letter-spacing="2.2">D &amp; J</text>
+          <text class="w-b" x="80" y="113" font-family="Cormorant Garamond, 'Times New Roman', serif" font-size="12.5" font-weight="700" fill-opacity=".5" letter-spacing="2.2">D &amp; J</text>
         </g>
       </g>
     </symbol>
