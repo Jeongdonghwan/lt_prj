@@ -783,7 +783,7 @@ if(/^[c-g]$/.test(v)){d.dataset.v="c";d.dataset.i=v}else d.dataset.v=/^[ab]$/.te
   <button class="sw" data-bg="blush" style="background:#f1d6d2" aria-label="블러쉬"></button><hr>
   <button class="sw" data-seal="white" style="background:#f6f4f0;border-radius:50%" aria-label="흰 도장"></button>
   <button class="sw" data-seal="red" style="background:#a3202e;border-radius:50%" aria-label="버건디 도장"></button><hr>
-  <button data-bgm="0" aria-label="음악 1">♪1</button><button data-bgm="1" aria-label="음악 2">♪2</button><button data-bgm="2" aria-label="음악 3">♪3</button><button data-bgm="3" aria-label="음악 4">♪4</button><button data-bgm="4" aria-label="음악 5">♪5</button><button data-bgm="5" aria-label="음악 6">♪6</button><button data-bgm="6" aria-label="음악 7">♪7</button><button data-bgm="7" aria-label="음악 8">♪8</button><button data-bgm="8" aria-label="음악 9">♪9</button><button data-bgm="9" aria-label="음악 10">♪10</button><button data-bgm="10" aria-label="음악 11">♪11</button><button data-bgm="11" aria-label="음악 12">♪12</button><button data-bgm="12" aria-label="음악 13">♪13</button><button data-bgm="13" aria-label="음악 14">♪14</button>
+  <button data-bgm="0" aria-label="음악 1">♪1</button><button data-bgm="1" aria-label="음악 2">♪2</button><button data-bgm="2" aria-label="음악 3">♪3</button><button data-bgm="3" aria-label="음악 4">♪4</button><button data-bgm="4" aria-label="음악 5">♪5</button><button data-bgm="5" aria-label="음악 6">♪6</button><button data-bgm="6" aria-label="음악 7">♪7</button><button data-bgm="7" aria-label="음악 8">♪8</button><button data-bgm="8" aria-label="음악 9">♪9</button><button data-bgm="9" aria-label="음악 10">♪10</button><button data-bgm="10" aria-label="음악 11">♪11</button><button data-bgm="11" aria-label="음악 12">♪12</button><button data-bgm="12" aria-label="음악 13">♪13</button><button data-bgm="13" aria-label="음악 14">♪14</button><button data-bgm="14" aria-label="음악 15">♪15</button><button data-bgm="15" aria-label="음악 16">♪16</button>
 </nav>
 
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -1129,6 +1129,9 @@ const TRACKS = [
   ["/assets/bgm12.mp3", "구노 · 아베 마리아 (첼로)"],    // John Michel
   ["/assets/bgm13.mp3", "생상스 · 백조 (첼로)"],         // Judith Bokor, 옛 음반 녹음
   ["/assets/bgm14.mp3", "멘델스존 · 축혼 행진곡"],       // European Archive
+  // ── 동화 느낌 (차이콥스키 발레) ──
+  ["/assets/bgm15.mp3", "차이콥스키 · 잠자는 숲속의 미녀 왈츠"],  // Marek Weber 악단, 1938년 음반 (Public Domain Project)
+  ["/assets/bgm16.mp3", "차이콥스키 · 꽃의 왈츠"],              // US Army Band, 2019년 공연 실황
 ];
 let track = Math.max(0, Math.min(TRACKS.length - 1, +(localStorage.getItem("wed-bgm") || 0)));   // 0부터 센다. 주소의 ?bgm=2 는 1부터
 if (new URLSearchParams(location.search).get("bgm")) track = Math.max(0, Math.min(TRACKS.length - 1, +new URLSearchParams(location.search).get("bgm") - 1));
