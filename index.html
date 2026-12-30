@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<style>html{touch-action:pan-x pan-y}</style>
+<style>html{touch-action:pan-x pan-y}img,.ph{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}</style>
 <title>정동환 ♥ 방주민 결혼합니다</title>
 <meta name="description" content="2027년 3월 21일 일요일 오후 2시 30분, 스타시티아트홀" />
 <meta property="og:title" content="정동환 ♥ 방주민 결혼합니다" />
@@ -1379,6 +1379,7 @@ $("#kakao").addEventListener("click", async () => {
 
 // 확대 방지 (아이폰 사파리는 viewport 설정을 무시해서 손가락 벌리기를 직접 막는다)
 addEventListener("gesturestart", (e) => e.preventDefault());
+for (const t of ["contextmenu", "dragstart"]) addEventListener(t, (e) => e.target.closest("input,textarea") || e.preventDefault());
 
 // 스크롤 등장
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
